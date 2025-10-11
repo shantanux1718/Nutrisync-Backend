@@ -1,0 +1,15 @@
+# Exported from Render on 2025-10-11T14:07:27Z
+version: "1"
+services:
+- type: web
+  name: Nutrisync-Backend-2
+  runtime: python
+  repo: https://github.com/shantanux1718/Nutrisync-Backend
+  plan: free
+  envVars:
+  - key: GOOGLE_API_KEY
+    sync: false
+  region: oregon
+  buildCommand: pip install -r requirements.txt
+  startCommand: gunicorn app:app
+  autoDeployTrigger: commit
